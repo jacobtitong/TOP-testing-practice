@@ -1,5 +1,4 @@
 import path from "node:path";
-import HtmlWebpackPlugin from "html-webpack-plugin";
 import { fileURLToPath } from "node:url";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -14,21 +13,8 @@ export default {
     path: path.resolve(__dirname, "dist"),
     clean: true,
   },
-  plugins: [
-    new HtmlWebpackPlugin({
-      template: "./src/template.html",
-    }),
-  ],
+  plugins: [],
   module: {
-    rules: [
-      {
-        test: /\.css$/i,
-        use: ["style-loader", "css-loader"],
-      },
-      {
-        test: /\.svg$/,
-        type: "asset/source",
-      },
-    ],
+    rules: [],
   },
 };
