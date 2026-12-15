@@ -67,8 +67,35 @@ test("divide by zero (throw an error)", () => {
   expect(() => calculator.divide(3, 0)).toThrow("Cannot divide by zero!");
 });
 
-test("subtract strings (throw an error)", () => {
+test("divide strings (throw an error)", () => {
   expect(() => calculator.divide("3", 5)).toThrow(
+    "Use integers instead of strings!",
+  );
+});
+
+// Multiplication
+test("multiply positive integers", () => {
+  expect(calculator.multiply(3, 5)).toBe(15);
+});
+
+test("multiply negative integers", () => {
+  expect(calculator.multiply(-2, -1)).toBe(2);
+});
+
+test("multiply negative and positive integers", () => {
+  expect(calculator.multiply(-1, 5)).toBe(-5);
+});
+
+test("multiply 0 by a number", () => {
+  expect(calculator.multiply(0, 5)).toBe(0);
+});
+
+test("multiply by zero", () => {
+  expect(calculator.multiply(3, 0)).toBe(0);
+});
+
+test("multiply strings (throw an error)", () => {
+  expect(() => calculator.multiply("3", 5)).toThrow(
     "Use integers instead of strings!",
   );
 });
