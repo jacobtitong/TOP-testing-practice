@@ -45,3 +45,30 @@ test("subtract strings (throw an error)", () => {
     "Use integers instead of strings!",
   );
 });
+
+// Division
+test("divide positive integers", () => {
+  expect(calculator.divide(3, 5)).toBe(0.6);
+});
+
+test("divide negative integers", () => {
+  expect(calculator.divide(-2, -1)).toBe(2);
+});
+
+test("divide negative and positive integers", () => {
+  expect(calculator.divide(-1, 5)).toBe(-0.2);
+});
+
+test("divide 0 by a number", () => {
+  expect(calculator.divide(0, 5)).toBe(0);
+});
+
+test("divide by zero (throw an error)", () => {
+  expect(() => calculator.divide(3, 0)).toThrow("Cannot divide by zero!");
+});
+
+test("subtract strings (throw an error)", () => {
+  expect(() => calculator.divide("3", 5)).toThrow(
+    "Use integers instead of strings!",
+  );
+});
