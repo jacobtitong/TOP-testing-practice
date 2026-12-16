@@ -13,8 +13,8 @@ function caesarCipher(
     splitString[index] == char.toLowerCase() ? "L" : "U",
   );
 
-  for (let i = 0; i < shift; i++)
-    cipherTextAlphabet.push(cipherTextAlphabet.shift());
+  if (shift > 0) shiftToLeft(cipherTextAlphabet, shift);
+  else shiftToRight(cipherTextAlphabet, shift);
 
   let encryptedText = [];
 
@@ -33,6 +33,14 @@ function caesarCipher(
   );
 
   return encryptedText.join("");
+}
+
+function shiftToLeft(array, num) {
+  for (let i = 0; i < num; i++) array.push(array.shift());
+}
+
+function shiftToRight(array, num) {
+  for (let i = 0; i < num * -1; i++) array.unshift(array.pop());
 }
 
 export { caesarCipher };
