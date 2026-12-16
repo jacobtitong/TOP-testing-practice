@@ -21,3 +21,11 @@ test("encrypt plaintext (high number of key)", () => {
 test("encrypt plaintext (low number of key)", () => {
   expect(caesarCipher("this is low", 4)).toBe("xlmw mw psa");
 });
+
+test("encrypt plaintext (positive key)", () => {
+  expect(caesarCipher("state", 4)).toBe("wxexi");
+});
+
+test("encrypt plaintext (negative key)", () => {
+  expect(caesarCipher("state", -4)).toBe("opwpa");
+});
